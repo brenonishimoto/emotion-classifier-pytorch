@@ -1,0 +1,18 @@
+# Requirements - emotion-classifier-pytorch
+# Python 3.11+
+#
+# Nota (GPU CUDA): em ambientes com GPU NVIDIA, instale o PyTorch com suporte a CUDA
+# conforme sua versão (ex.: pip install torch --index-url https://download.pytorch.org/whl/cu124)
+# antes de executar `pip install -r requirements.txt`.
+
+# Deep Learning & NLP
+torch>=2.2.0
+transformers>=4.40.0
+datasets>=2.19.0
+accelerate>=0.30.0
+scikit-learn>=1.4.0
+numpy>=1.26.0
+
+# Quality & Testing
+pytest>=8.0.0
+ruff>=0.4.0
