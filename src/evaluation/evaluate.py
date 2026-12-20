@@ -6,9 +6,10 @@ import argparse
 import json
 import logging
 import time
+from collections.abc import Callable, Sequence
 from functools import partial
 from pathlib import Path
-from typing import Any, Callable, Sequence
+from typing import Any
 
 import numpy as np
 import torch
@@ -153,6 +154,8 @@ def load_transformer_artifacts(
     model = AutoModelForSequenceClassification.from_pretrained(str(model_dir)).to(
         device
     )
+    if hasattr(model, "use_kernels"):
+        model.use_kernels = False
     model.eval()
     return model, tokenizer
 

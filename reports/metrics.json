@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "dataset": "dair-ai/emotion",
+    "split": "test",
+    "num_test_samples": 2000,
+    "labels": [
+      "sadness",
+      "joy",
+      "love",
+      "anger",
+      "fear",
+      "surprise"
+    ],
+    "device": "cuda",
+    "latency_samples": 200,
+    "seed": 42
+  },
+  "models": {
+    "scratch": {
+      "architecture": "EmotionBiLSTM (PyTorch from scratch)",
+      "macro_f1": 0.8781,
+      "weighted_f1": 0.9258,
+      "accuracy": 0.9265,
+      "per_class_f1": {
+        "sadness": 0.9689,
+        "joy": 0.9425,
+        "love": 0.8257,
+        "anger": 0.9242,
+        "fear": 0.8996,
+        "surprise": 0.708
+      },
+      "confusion_matrix": [
+        [
+          560,
+          6,
+          0,
+          11,
+          4,
+          0
+        ],
+        [
+          0,
+          656,
+          33,
+          4,
+          1,
+          1
+        ],
+        [
+          0,
+          24,
+          135,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          5,
+          0,
+          256,
+          5,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          8,
+          206,
+          6
+        ],
+        [
+          2,
+          6,
+          0,
+          0,
+          18,
+          40
+        ]
+      ],
+      "avg_inference_ms_per_sample": 6.2487,
+      "p50_inference_ms": 5.9064,
+      "p95_inference_ms": 9.4314,
+      "num_parameters": 1609862,
+      "model_size_mb": 6.28
+    },
+    "transformer": {
+      "architecture": "distilbert-base-uncased (Transfer Learning)",
+      "macro_f1": 0.8804,
+      "weighted_f1": 0.925,
+      "accuracy": 0.925,
+      "per_class_f1": {
+        "sadness": 0.9648,
+        "joy": 0.9441,
+        "love": 0.8278,
+        "anger": 0.9217,
+        "fear": 0.8923,
+        "surprise": 0.7317
+      },
+      "confusion_matrix": [
+        [
+          562,
+          5,
+          0,
+          7,
+          7,
+          0
+        ],
+        [
+          0,
+          650,
+          35,
+          4,
+          0,
+          6
+        ],
+        [
+          0,
+          20,
+          137,
+          2,
+          0,
+          0
+        ],
+        [
+          13,
+          3,
+          0,
+          253,
+          6,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          8,
+          203,
+          6
+        ],
+        [
+          2,
+          4,
+          0,
+          0,
+          15,
+          45
+        ]
+      ],
+      "avg_inference_ms_per_sample": 7.9313,
+      "p50_inference_ms": 8.048,
+      "p95_inference_ms": 10.7044,
+      "num_parameters": 66958086,
+      "model_size_mb": 256.12
+    }
+  },
+  "comparison": {
+    "macro_f1_gain_transformer_vs_scratch": 0.0023,
+    "accuracy_gain_transformer_vs_scratch": -0.0015,
+    "latency_ratio_transformer_vs_scratch": 1.27,
+    "size_ratio_transformer_vs_scratch": 40.78,
+    "param_ratio_transformer_vs_scratch": 41.59
+  }
+}

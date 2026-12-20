@@ -6,9 +6,9 @@ import json
 import logging
 import re
 from collections import Counter
+from collections.abc import Iterable, Sequence
 from functools import partial
 from pathlib import Path
-from typing import Iterable, Sequence
 
 import torch
 from datasets import DatasetDict, load_dataset
